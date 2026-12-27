@@ -1,0 +1,1 @@
+{"description":"Private freelancer invoices for AnomaPay on BNB Chain, with selective-disclosure receipts and a privacy leak checker. Demo: no wallet, no chain transaction.","name":"veilinvoice","private":true,"scripts":{"serve":"python3 -m http.server 4173","test":"node --test test/core.test.js"},"version":"0.1.0"}

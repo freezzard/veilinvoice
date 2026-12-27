@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeilInvoice - private invoices on AnomaPay, BNB Chain</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:880px;margin:24px auto;padding:0 16px;line-height:1.5;color:#16181d}
+.card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:14px 0}
+label{display:block;margin:8px 0 2px;font-size:14px}input,select,textarea{width:100%;padding:8px;box-sizing:border-box}
+button{padding:9px 14px;margin:8px 6px 0 0;cursor:pointer;border-radius:8px;border:1px solid #333;background:#16181d;color:#fff}
+button.alt{background:#fff;color:#16181d}pre{white-space:pre-wrap;word-break:break-all;background:#f5f5f5;padding:10px;border-radius:8px}
+.warn{background:#fff7e0;border-color:#e5c15c}.mock{background:#fdecec;border-color:#d99}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid #ddd;padding:7px;text-align:left;font-size:14px}
+</style></head><body>
+<h1>VeilInvoice</h1>
+<p>Freelancers get paid in stablecoins and the whole internet can read their rate card.
+VeilInvoice is a private invoice flow for <b>AnomaPay on BNB Chain</b>: the client pays
+into the shielded pool, and the freelancer later reveals only what an accountant needs.</p>
+<div class="card mock"><b>Demo scope, stated plainly:</b> no wallet connection, no chain
+transaction, no real funds. The paid step is a labelled mock. What is real here is the
+invoice commitment, the selective-disclosure packet, its verifier, and the privacy leak
+checker. Shielded settlement needs AnomaPay backend access issued by Heliax.</div>
+
+<div class="card"><h2>1. Create invoice</h2>
+<label>Payee label (pseudonym, fresh per client)<input id="payee" value="studio-north"></label>
+<label>Client label<input id="client" value="client-a"></label>
+<label>Amount<input id="amount" type="number" step="0.01" value="750"></label>
+<label>Token<select id="token"><option>USDT</option><option>USDC</option></select></label>
+<label>Due date<input id="due" type="date" value="2027-01-20"></label>
+<label>Memo (private record only)<input id="memo" value="landing page work"></label>
+<button id="create">Create + commitment</button>
+<pre id="out1">Nothing yet.</pre></div>
+
+<div class="card"><h2>2. Send, then mock shielded payment</h2>
+<button id="send" class="alt">Mark sent</button>
+<button id="pay" class="alt">Client pays shielded (mock)</button>
+<button id="link" class="alt">Copy pay link</button>
+<pre id="out2">Create an invoice first.</pre>
+<p id="payerView"></p></div>
+
+<div class="card"><h2>3. Privacy leak check</h2>
+<button id="leak" class="alt">Run leak check</button><pre id="out3">Not run.</pre></div>
+
+<div class="card"><h2>4. Selective disclosure for an accountant</h2>
+<p>Tick what to reveal. Full reveal is bound by the SHA-256 commitment.
+Partial reveal is labelled payee-attested, because a plain hash cannot
+bind individual hidden fields. We do not pretend otherwise.</p>
+<div id="fields"></div>
+<button id="disclose">Make disclosure packet</button>
+<button id="verify" class="alt">Verify packet</button>
+<pre id="out4">No packet yet.</pre></div>
+
+<div class="card"><h2>What the world sees vs what stays private</h2>
+<table><tr><th>Step</th><th>Public</th><th>Private</th></tr>
+<tr><td>Shield (deposit)</td><td>Deposit address and amount at the edge</td><td>Which shielded balance is yours</td></tr>
+<tr><td>Shielded transfer</td><td>Protocol adapter activity</td><td>Sender, receiver, amount</td></tr>
+<tr><td>Unshield (withdraw)</td><td>Withdrawal address and amount at the edge</td><td>Link back to the original deposit</td></tr>
+<tr><td>Proving</td><td colspan="2">Per Anoma docs, proving and transaction services see witness data while generating proofs. They cannot spend your funds, but metadata visibility during proving is a real trust assumption.</td></tr>
+</table>
+<p>Sources: docs.anoma.net/anoma-pay-introduction and docs.anoma.net/anoma-pay-privacy-guarantees</p></div>
+<script src="src/core.js"></script><script src="src/app.js"></script>
+</body></html>

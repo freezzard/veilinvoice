@@ -1,0 +1,23 @@
+
+> veilinvoice@0.1.0 test
+> node --test test/core.test.js
+
+✔ validate rejects bad token, amount, date (2.203958ms)
+✔ commitment deterministic with fixed salt and id (10.726779ms)
+✔ state machine blocks skipping and double pay (2.121764ms)
+✔ full disclosure verifies, tamper fails (2.337688ms)
+✔ partial disclosure is honestly labelled packetHash-only (1.92527ms)
+✔ disclosure before payment throws (1.385019ms)
+✔ leak checker flags unique cents, email, 0x, label reuse (1.869435ms)
+✔ clean round invoice scores high (1.255845ms)
+✔ pay link roundtrip, no wallet address inside (1.924838ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 212.254669
+
+Serve smoke 27 Dec 2026: python3 -m http.server 4173, GET /index.html 200, GET /src/core.js 200, server stopped after check.
